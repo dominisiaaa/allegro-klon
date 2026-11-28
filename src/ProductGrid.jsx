@@ -20,7 +20,13 @@ function ProductGrid() {
               </div>
 
               <div className="card-body d-flex flex-column">
-                <h5 className="card-title fs-6 fw-normal mb-2">
+                <h5
+                  className="card-title fs-6 fw-normal mb-2"
+                  style={{
+                    height: '48px',
+                    overflow: 'hidden',
+                  }}
+                >
                   {produkt.nazwa}
                 </h5>
 
