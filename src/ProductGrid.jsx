@@ -31,9 +31,16 @@ function ProductGrid() {
                   })}
                 </p>
 
-                <p className="text-secondary small mb-0">
+                <p className="text-secondary small mb-3">
                   Darmowa dostawa
                 </p>
+
+                <button
+                  className="btn btn-warning w-100 mt-auto"
+                  type="button"
+                >
+                  Dodaj do koszyka
+                </button>
               </div>
             </div>
           </div>
