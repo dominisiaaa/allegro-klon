@@ -1,6 +1,6 @@
 import logo from './assets/logo-allegro.svg';
 
-function Header({ liczbaProduktow }) {
+function Header({ liczbaProduktow, otworzKoszyk }) {
   return (
     <header className="navbar navbar-light bg-white sticky-top shadow-sm px-4 py-3 gap-4">
       <img src={logo} alt="Allegro" height="40" />
@@ -50,6 +50,7 @@ function Header({ liczbaProduktow }) {
       <button
         className="btn d-flex flex-column align-items-center lh-1 position-relative"
         type="button"
+        onClick={otworzKoszyk}
         aria-label={`Koszyk, ${liczbaProduktow} produktów`}
       >
         <svg
