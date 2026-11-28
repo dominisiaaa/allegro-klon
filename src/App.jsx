@@ -35,6 +35,11 @@ function App() {
     0
   );
 
+  const sumaKoszyka = koszyk.reduce(
+    (suma, produkt) => suma + produkt.cena * produkt.ilosc,
+    0
+  );
+
   return (
     <>
       <Header
@@ -106,6 +111,18 @@ function App() {
               </div>
             </div>
           ))}
+          <div className="border-top pt-3 mt-3">
+            <div className="d-flex justify-content-between align-items-center">
+              <span className="fs-5 fw-bold">Razem:</span>
+
+              <span className="fs-4 fw-bold">
+                {sumaKoszyka.toLocaleString('pl-PL', {
+                  style: 'currency',
+                  currency: 'PLN',
+                })}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
