@@ -6,7 +6,7 @@ function ProductGrid() {
       <div className="row g-3">
         {produkty.map((produkt) => (
           <div className="col-6 col-md-4 col-lg-3" key={produkt.id}>
-            <div className="card h-100 border rounded-3 overflow-hidden">
+            <div className="card h-100 border rounded-3 shadow-sm">
               <div className="bg-white p-3">
                 <img
                   src={produkt.zdjecie}
@@ -20,13 +20,7 @@ function ProductGrid() {
               </div>
 
               <div className="card-body d-flex flex-column">
-                <h5
-                  className="card-title fs-6 fw-normal mb-2"
-                  style={{
-                    height: '48px',
-                    overflow: 'hidden',
-                  }}
-                >
+                <h5 className="card-title fs-6 fw-normal mb-2">
                   {produkt.nazwa}
                 </h5>
 
