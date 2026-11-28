@@ -1,6 +1,6 @@
 import { produkty } from './produkty';
 
-function ProductGrid() {
+function ProductGrid({ dodajDoKoszyka }) {
   return (
     <main className="container py-4">
       <div className="row g-3">
@@ -38,6 +38,7 @@ function ProductGrid() {
                 <button
                   className="btn btn-warning w-100 mt-auto"
                   type="button"
+                  onClick={() => dodajDoKoszyka(produkt)}
                 >
                   Dodaj do koszyka
                 </button>
