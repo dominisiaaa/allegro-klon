@@ -1,9 +1,11 @@
-import Header from './Header'
+import Header from './Header';
+import ProductGrid from './ProductGrid';
 
 function App() {
   return (
     <>
       <Header />
+      <ProductGrid />
     </>
   );
 }

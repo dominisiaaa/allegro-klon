@@ -1,0 +1,40 @@
+import { produkty } from './produkty';
+
+function ProductGrid() {
+  return (
+    <main className="container py-4">
+      <div className="row g-3">
+        {produkty.map((produkt) => (
+          <div className="col-6 col-md-4 col-lg-3" key={produkt.id}>
+            <div className="card h-100">
+              <img
+                src={produkt.zdjecie}
+                alt={produkt.nazwa}
+                className="card-img-top p-3"
+                style={{
+                  height: '200px',
+                  objectFit: 'contain',
+                }}
+              />
+
+              <div className="card-body">
+                <h5 className="card-title">
+                  {produkt.nazwa}
+                </h5>
+
+                <p className="card-text fw-bold">
+                  {produkt.cena.toLocaleString('pl-PL', {
+                    style: 'currency',
+                    currency: 'PLN',
+                  })}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </main>
+  );
+}
+
+export default ProductGrid;
