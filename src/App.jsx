@@ -60,9 +60,38 @@ function App() {
         </div>
 
         <div className="offcanvas-body">
-          <p className="text-secondary">
-            Liczba produktów w koszyku: {liczbaProduktow}
-          </p>
+          {koszyk.map((produkt) => (
+            <div
+              className="d-flex align-items-center gap-3 border-bottom py-3"
+              key={produkt.id}
+            >
+              <img
+                src={produkt.zdjecie}
+                alt={produkt.nazwa}
+                className="img-fluid"
+                style={{
+                  width: '80px',
+                  height: '80px',
+                  objectFit: 'contain',
+                }}
+              />
+
+              <div className="flex-grow-1">
+                <h6 className="mb-1">{produkt.nazwa}</h6>
+
+                <p className="text-secondary small mb-1">
+                  Ilość: {produkt.ilosc}
+                </p>
+
+                <strong>
+                  {(produkt.cena * produkt.ilosc).toLocaleString('pl-PL', {
+                    style: 'currency',
+                    currency: 'PLN',
+                  })}
+                </strong>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
