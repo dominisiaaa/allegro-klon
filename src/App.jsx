@@ -23,9 +23,14 @@ function App() {
     });
   }
 
+  const liczbaProduktow = koszyk.reduce(
+    (suma, produkt) => suma + produkt.ilosc,
+    0
+  );
+
   return (
     <>
-      <Header />
+      <Header liczbaProduktow={liczbaProduktow} />
       <ProductGrid dodajDoKoszyka={dodajDoKoszyka} />
     </>
   );
