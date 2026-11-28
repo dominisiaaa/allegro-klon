@@ -6,8 +6,8 @@ function ProductGrid({ dodajDoKoszyka }) {
       <div className="row g-3">
         {produkty.map((produkt) => (
           <div className="col-6 col-md-4 col-lg-3" key={produkt.id}>
-            <div className="card h-100 border rounded-3 shadow-sm">
-              <div className="bg-white p-3">
+            <div className="card h-100 border-0 rounded-3 shadow-sm">
+              <div className="bg-white p-3 border-bottom">
                 <img
                   src={produkt.zdjecie}
                   alt={produkt.nazwa}

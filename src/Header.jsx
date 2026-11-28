@@ -2,7 +2,7 @@ import logo from './assets/logo-allegro.svg';
 
 function Header({ liczbaProduktow, otworzKoszyk }) {
   return (
-    <header className="navbar navbar-light bg-white sticky-top shadow-sm px-4 py-3 gap-4">
+    <header className="navbar navbar-light bg-white sticky-top shadow-sm px-3 px-md-4 py-3 gap-3">
       <img src={logo} alt="Allegro" height="40" />
 
       <form

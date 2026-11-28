@@ -41,7 +41,7 @@ function App() {
   );
 
   return (
-    <>
+    <div className="bg-light min-vh-100">
       <Header
         liczbaProduktow={liczbaProduktow}
         otworzKoszyk={() => setCzyKoszykOtwarty(true)}
@@ -57,8 +57,8 @@ function App() {
         }}
         aria-labelledby="koszykLabel"
       >
-        <div className="offcanvas-header">
-          <h5 className="offcanvas-title" id="koszykLabel">
+        <div className="offcanvas-header border-bottom">
+          <h5 className="offcanvas-title fw-bold" id="koszykLabel">
             Twój koszyk
           </h5>
 
@@ -166,7 +166,7 @@ function App() {
           onClick={() => setCzyKoszykOtwarty(false)}
         />
       )}
-    </>
+    </div>
   );
 }
 
