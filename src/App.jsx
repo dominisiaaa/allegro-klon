@@ -24,6 +24,12 @@ function App() {
     });
   }
 
+  function usunZKoszyka(id) {
+    setKoszyk((poprzedniKoszyk) =>
+      poprzedniKoszyk.filter((produkt) => produkt.id !== id)
+    );
+  }
+
   const liczbaProduktow = koszyk.reduce(
     (suma, produkt) => suma + produkt.ilosc,
     0
@@ -89,6 +95,14 @@ function App() {
                     currency: 'PLN',
                   })}
                 </strong>
+
+                <button
+                  className="btn btn-sm btn-outline-danger d-block mt-2"
+                  type="button"
+                  onClick={() => usunZKoszyka(produkt.id)}
+                >
+                  Usuń
+                </button>
               </div>
             </div>
           ))}
