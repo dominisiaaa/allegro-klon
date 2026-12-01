@@ -8,12 +8,12 @@ import krem from './assets/produkty/krem-uv.webp'
 import lego from './assets/produkty/klocki-lego.webp'
 
 export const produkty = [
-  { id: 1, nazwa: 'Blender kielichowy', cena: 249, zdjecie: blender },
-  { id: 2, nazwa: 'Szlifierka kątowa DeWalt', cena: 429, zdjecie: szlifierka },
-  { id: 3, nazwa: 'Odkurzacz bezprzewodowy Dyson', cena: 1899, zdjecie: odkurzacz },
-  { id: 4, nazwa: 'Głośnik Bluetooth JBL', cena: 349, zdjecie: glosnik },
-  { id: 5, nazwa: 'Zestaw pielęgnacyjny CeraVe', cena: 89.99, zdjecie: cerave },
-  { id: 6, nazwa: 'Zestaw misek kuchennych', cena: 59.99, zdjecie: miski },
-  { id: 7, nazwa: 'Krem z filtrem UV', cena: 45, zdjecie: krem },
-  { id: 8, nazwa: 'Klocki LEGO', cena: 219, zdjecie: lego },
+  { id: 1, nazwa: 'Blender kielichowy', kategoria: 'Kuchnia', cena: 249, zdjecie: blender },
+  { id: 2, nazwa: 'Szlifierka kątowa DeWalt', kategoria: 'Narzędzia', cena: 429, zdjecie: szlifierka },
+  { id: 3, nazwa: 'Odkurzacz bezprzewodowy Dyson', kategoria: 'Dom', cena: 1899, zdjecie: odkurzacz },
+  { id: 4, nazwa: 'Głośnik Bluetooth JBL', kategoria: 'Elektronika', cena: 349, zdjecie: glosnik },
+  { id: 5, nazwa: 'Zestaw pielęgnacyjny CeraVe', kategoria: 'Uroda', cena: 89.99, zdjecie: cerave },
+  { id: 6, nazwa: 'Zestaw misek kuchennych', kategoria: 'Kuchnia', cena: 59.99, zdjecie: miski },
+  { id: 7, nazwa: 'Krem z filtrem UV', kategoria: 'Uroda', cena: 45, zdjecie: krem },
+  { id: 8, nazwa: 'Klocki LEGO', kategoria: 'Zabawki', cena: 219, zdjecie: lego },
 ]
