@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import { produkty } from './produkty';
 
-function ProductGrid({ dodajDoKoszyka }) {
+function ProductGrid({ dodajDoKoszyka, otworzProdukt }) {
   const [sortowanie, setSortowanie] = useState('domyslnie');
 
   const posortowaneProdukty = [...produkty].sort((a, b) => {
     if (sortowanie === 'cena-rosnaco') return a.cena - b.cena;
     if (sortowanie === 'cena-malejaco') return b.cena - a.cena;
     if (sortowanie === 'kategoria') {
-      return a.kategoria.localeCompare(b.kategoria, 'pl') || a.nazwa.localeCompare(b.nazwa, 'pl');
+      return (
+        a.kategoria.localeCompare(b.kategoria, 'pl') ||
+        a.nazwa.localeCompare(b.nazwa, 'pl')
+      );
     }
 
     return a.id - b.id;
@@ -53,6 +56,14 @@ function ProductGrid({ dodajDoKoszyka }) {
                 <h5 className="card-title fs-6 fw-normal mb-2">
                   {produkt.nazwa}
                 </h5>
+
+                <button
+                  className="btn btn-outline-secondary w-100 mb-3"
+                  type="button"
+                  onClick={() => otworzProdukt(produkt.id)}
+                >
+                  Zobacz szczegóły
+                </button>
 
                 <p className="card-text fs-4 fw-bold mb-2">
                   {produkt.cena.toLocaleString('pl-PL', {

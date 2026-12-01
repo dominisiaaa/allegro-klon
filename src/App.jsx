@@ -1,10 +1,29 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './Header';
 import ProductGrid from './ProductGrid';
+import ProductDetails from './ProductDetails';
+import { produkty } from './produkty';
 
 function App() {
   const [koszyk, setKoszyk] = useState([]);
   const [czyKoszykOtwarty, setCzyKoszykOtwarty] = useState(false);
+  const [sciezka, setSciezka] = useState(window.location.pathname);
+
+  useEffect(() => {
+    function aktualizujSciezke() {
+      setSciezka(window.location.pathname);
+    }
+
+    window.addEventListener('popstate', aktualizujSciezke);
+    return () => window.removeEventListener('popstate', aktualizujSciezke);
+  }, []);
+
+  function przejdzDo(sciezkaDocelowa) {
+    window.history.pushState({}, '', sciezkaDocelowa);
+    setSciezka(sciezkaDocelowa);
+    setCzyKoszykOtwarty(false);
+    window.scrollTo(0, 0);
+  }
 
   function dodajDoKoszyka(produkt) {
     setKoszyk((poprzedniKoszyk) => {
@@ -39,6 +58,12 @@ function App() {
     (suma, produkt) => suma + produkt.cena * produkt.ilosc,
     0
   );
+  const dopasowanieSciezkiProduktu = sciezka.match(/^\/produkt\/(\d+)\/?$/);
+  const wybranyProdukt = dopasowanieSciezkiProduktu
+    ? produkty.find(
+        (produkt) => produkt.id === Number(dopasowanieSciezkiProduktu[1])
+      )
+    : null;
 
   return (
     <div className="bg-light min-vh-100">
@@ -47,7 +72,18 @@ function App() {
         otworzKoszyk={() => setCzyKoszykOtwarty(true)}
       />
 
-      <ProductGrid dodajDoKoszyka={dodajDoKoszyka} />
+      {dopasowanieSciezkiProduktu ? (
+        <ProductDetails
+          produkt={wybranyProdukt}
+          wrocDoStronyGlownej={() => przejdzDo('/')}
+          dodajDoKoszyka={dodajDoKoszyka}
+        />
+      ) : (
+        <ProductGrid
+          dodajDoKoszyka={dodajDoKoszyka}
+          otworzProdukt={(id) => przejdzDo(`/produkt/${id}`)}
+        />
+      )}
 
       <div
         className={`offcanvas offcanvas-end ${czyKoszykOtwarty ? 'show' : ''}`}
